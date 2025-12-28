@@ -43,7 +43,7 @@ class APIClient:
         response: dict[str, Any] | list[Any] | None = await self._request(
             "POST", "/api/students/", json=data
         )
-        return response  # type: ignore[return-value]
+        return response  # type: ignore
 
     async def get_student(self, telegram_id: int) -> dict[str, Any] | None:
         """Получить ученика по telegram ID."""
@@ -51,7 +51,7 @@ class APIClient:
             response: dict[str, Any] | list[Any] | None = await self._request(
                 "GET", f"/api/students/{telegram_id}"
             )
-            return response  # type: ignore[return-value]
+            return response  # type: ignore
         except httpx.HTTPStatusError as e:
             if e.response.status_code == 404:
                 return None
@@ -64,19 +64,19 @@ class APIClient:
         data: dict[str, Any] = {"telegram_id": telegram_id, "subject": subject, "score": score}
 
         response: dict[str, Any] | list[Any] | None = await self._request("POST", "/api/scores/", json=data)
-        return response  # type: ignore[return-value]
+        return response  # type: ignore
 
     async def get_scores(self, telegram_id: int) -> dict[str, Any]:
         """Получить все баллы ученика."""
         response: dict[str, Any] | list[Any] | None = await self._request(
             "GET", f"/api/scores/{telegram_id}"
         )
-        return response  # type: ignore[return-value]
+        return response  # type: ignore
 
     async def get_subjects(self) -> list[str]:
         """Получить список доступных предметов."""
         response: dict[str, Any] | list[Any] | None = await self._request("GET", "/api/subjects/")
-        return response  # type: ignore[return-value]
+        return response  # type: ignore
 
 
 api_client = APIClient()
